@@ -1,0 +1,21 @@
+body{background:#1a1a1a;padding:0;margin:0}
+.slide{padding:80px 80px;background:#fef8f5;
+ background-image:linear-gradient(rgba(125,87,155,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(125,87,155,.06) 1px,transparent 1px);background-size:36px 36px}
+.slide.bg-dark{background:#2d1f3d;background-image:linear-gradient(rgba(254,248,245,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(254,248,245,.05) 1px,transparent 1px);background-size:36px 36px}
+.dots{position:absolute;top:175px;left:80px;display:grid;grid-template-columns:repeat(5,10px);gap:14px}
+.dots i{width:10px;height:10px;border-radius:50%;background:#d9c7d6}
+.bg-dark .dots i{background:rgba(254,248,245,.18)}
+.pager{position:absolute;top:185px;right:80px;display:flex;gap:10px;direction:ltr}
+.pager i{width:14px;height:14px;border-radius:50%;background:#ead9e0}
+.pager i.on{background:#C9617D}.pager i.mid{background:#FE9A6C}
+.bg-dark .pager i{background:rgba(254,248,245,.2)}.bg-dark .pager i.on{background:#FE9A6C}
+h1{font-weight:700;color:#2d1f3d;margin:0;text-align:center}
+.bg-dark h1{color:#fef8f5}
+h1 .g,.g{background:linear-gradient(135deg,#FE9A6C,#C9617D);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.sub{color:#7a6b74;font-weight:400;text-align:center}
+.ico{border-radius:44px;background:#fff;box-shadow:0 10px 30px rgba(45,31,61,.07);display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0}
+.ico svg{stroke:#7D579B;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ico.hot{background:linear-gradient(135deg,#FE9A6C,#C9617D)}.ico.hot svg{stroke:#fff}
+.num{position:absolute;top:-16px;left:-16px;width:48px;height:48px;border-radius:14px;background:#2d1f3d;color:#fff;font-weight:700;font-size:24px;display:flex;align-items:center;justify-content:center}
+.pill{font-size:26px;font-weight:600;color:#C9617D;background:rgba(201,97,125,.1);padding:12px 30px;border-radius:40px;display:inline-block}
+.page-number{font-size:20px;letter-spacing:2px;bottom:60px;right:80px}

@@ -101,7 +101,7 @@ h1{font-size:104px;line-height:1.35}
 ''', body=f'''
  <div class="main">
   <div class="ico big hot">{svg("bulb",92)}</div>
-  <h1>ما سويتها من النت..<br>من <span class="g">احتيـ{T}اجي</span> أنا</h1>
+  <h1>سويتها من <span class="g">احتيـ{T}اج</span>..<br>مو من فراغ</h1>
   <div class="card"><div class="q">”</div>
    <div class="t">الحل اللي لقيته</div>
    <div class="d sub">وخلّى <b>إنجازاتي ما تروح</b>..<br>وأقدر أوثقها بطريقة ذكية</div>

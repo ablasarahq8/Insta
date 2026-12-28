@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نموذج مهامي الجديد</title>
+<meta name="claude:search" content="نموذج تفاعلي لصفحة رئيسية جديدة لتطبيق مهامي، مفكرة المعلمة. مشهد مرسوم يتبدل بين الصباح والعصر والليل، واستكانة شاي تمتلئ مع إنجاز مهام الأسبوع، وإضافة المهام بالكلام العادي، واقتراح مهام لحصص الفراغ، وختام للأسبوع، وكروت ملونة للمهام، ومتابعة للصلاة والماء والعادات، وأهداف على شكل طريق. Teacher planner prototype, habit tracker, weekly tasks.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+:root{--ink:#1c2b4a;--mut:#4c5a75;--tea:#b9361b;--sun:#ffc93c}
+body[data-s=am]{--g1:#e9f6fb;--g2:#fff3d9;--panel:#ffffffd9;--on:#1c2b4a;--sub:#4c5a75;--say:#1c2b4a;--soft:#1c2b4a14;--act:#1c2b4a;--actx:#fff;--nav:#fff;--line:#1c2b4a22;color-scheme:light}
+body[data-s=pm]{--g1:#ffd9bd;--g2:#f9c3c6;--panel:#fff6efdb;--on:#43203a;--sub:#6f4660;--say:#43203a;--soft:#43203a16;--act:#7a2747;--actx:#fff;--nav:#fff6ef;--line:#43203a26;color-scheme:light}
+body[data-s=ni]{--g1:#262a63;--g2:#1b1d4a;--panel:#343980e6;--on:#fff;--sub:#cfd3f5;--say:#fff;--soft:#ffffff1f;--act:#fff;--actx:#262a63;--nav:#2c3072;--line:#ffffff2e;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:linear-gradient(var(--g1),var(--g2)) fixed;background-color:var(--g2);color:var(--on);font:16px/1.55 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+button,input,select{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #2f6fde;outline-offset:2px}
+.app{max-width:560px;margin:auto;padding-bottom:104px;position:relative}
+.scene{position:relative;aspect-ratio:1;min-height:430px;width:100%;overflow:hidden}
+.scene>svg{position:absolute;inset:0;width:100%;height:100%}
+.say{position:absolute;inset:0 0 auto;padding:18px 20px;color:var(--say)}
+.say h1{font-size:34px;line-height:1.2;font-weight:700}.say p{max-width:270px}
+.say .n{display:inline-block;margin-top:8px;background:var(--panel);color:var(--on);border-radius:99px;padding:4px 14px;font-weight:600;font-size:15px}
+.pick{position:relative;margin:-28px 16px 14px;display:flex;gap:4px;padding:5px;border-radius:99px;background:var(--nav);box-shadow:0 6px 20px #1c2b4a2b}
+.pick button{flex:1;min-height:44px;border-radius:99px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:500;font-size:15px}
+.pick [aria-pressed=true]{background:var(--act);color:var(--actx)}
+svg.i{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.card{margin:0 16px 14px;padding:18px 16px;border-radius:26px;background:var(--panel)}
+.hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+h2{font-size:21px;font-weight:700;line-height:1.3}h3{font-size:16px;font-weight:600}
+.hd span,.sub{color:var(--sub);font-size:15px}
+.cls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.cls li{background:var(--soft);border-radius:16px;padding:8px 12px;line-height:1.35}.cls b{display:block;font-size:20px}.cls small{font-size:14px;color:var(--sub)}
+.cls .now{background:var(--sun);color:var(--ink)}.cls .now small{color:var(--ink)}
+.seg{display:flex;gap:4px;margin-bottom:12px}.seg button{min-height:44px;padding:0 16px;border-radius:99px;font-weight:500}.seg [aria-pressed=true]{background:var(--act);color:var(--actx)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.t{position:relative;text-align:start;min-height:136px;width:100%;height:100%;border-radius:22px;padding:12px;color:var(--ink);display:flex;flex-direction:column;background:var(--c);transition:transform .15s}
+.t:active{transform:scale(.97)}
+.t .ic{width:38px;height:38px;border-radius:12px;background:#fff;display:grid;place-items:center;margin-bottom:auto}
+.t b{font-weight:600;line-height:1.35;margin-top:10px}.t small{font-size:14px;color:#33415e}
+.ck{position:absolute;top:14px;inset-inline-end:12px;width:32px;height:32px;border-radius:50%;border:2.5px solid #1c2b4a66;background:#ffffff80;display:grid;place-items:center}
+.ck svg{opacity:0;width:18px;height:18px;stroke-width:3}
+[aria-pressed=true]>.ck{background:var(--ink);border-color:var(--ink);color:#fff}[aria-pressed=true]>.ck svg{opacity:1}
+.t[aria-pressed=true] b{text-decoration:line-through;text-decoration-thickness:1.5px}
+.add{min-height:136px;border-radius:22px;border:2px dashed var(--line);width:100%;height:100%;font-weight:600;display:grid;place-content:center;justify-items:center;gap:6px}
+.none{grid-column:1/-1;padding:20px;text-align:center;color:var(--sub)}
+.pr{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:6px 0 4px}
+.pr button{display:grid;justify-items:center;gap:4px;font-weight:500;font-size:15px;min-height:74px}
+.pr .ck{position:static;width:44px;height:44px;border-color:var(--sub);background:none}.pr .ck svg{width:22px;height:22px}
+.pr [aria-pressed=true] .ck{background:#13795f;border-color:#13795f;color:#fff}
+.lk{text-decoration:underline;text-underline-offset:4px;min-height:44px;font-size:15px}
+.row{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding:12px 0}
+.row>div{flex:1}.row:last-child{padding-bottom:0}
+.gl{display:flex;gap:4px;margin-top:4px}.gl i{flex:1;max-width:24px;height:26px;border-radius:3px 3px 8px 8px;background:var(--soft);border:1.5px solid var(--sub)}.gl .f{background:#58b4e4;border-color:#58b4e4}
+.rd{width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none}.rd[disabled]{opacity:.4}
+.dots{display:flex;gap:5px;margin-top:6px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--soft);border:1px solid var(--sub)}.dots .f{background:var(--sun);border-color:var(--sun)}
+.hb .ck{position:static;flex:none;width:44px;height:44px;border-color:var(--sub);background:none}
+.hb[aria-pressed=true] .ck{background:var(--tea);border-color:var(--tea)}
+.hb{width:100%;text-align:start}
+.soon{background:var(--sun);color:var(--ink);display:flex;align-items:center;gap:16px}.soon b{font-size:46px;line-height:1;font-weight:700}
+.wd{padding:12px 16px}.wd.today{box-shadow:inset 0 0 0 3px var(--act)}
+.li{display:flex;align-items:center;gap:12px;width:100%;text-align:start;min-height:52px;border-top:1px solid var(--line)}
+.li .ck{position:static;flex:none;border-color:var(--sub);background:none}.li[aria-pressed=true]>.ck{background:var(--act);color:var(--actx);border-color:var(--act)}
+.li i{width:12px;height:12px;border-radius:4px;background:var(--c);flex:none}.li span:nth-child(2){flex:1}
+.li[aria-pressed=true] span:nth-child(2){text-decoration:line-through;color:var(--sub)}
+.goal{background:var(--c);color:var(--ink)}.goal .hd span{color:var(--ink);font-weight:700;font-size:21px}
+.goal svg.way{width:100%;height:auto;display:block;margin-bottom:6px}
+.goal .li{border-color:#1c2b4a22}.goal .li .ck{border-color:#1c2b4a88}.goal .li[aria-pressed=true]>.ck{background:#13795f;color:#fff;border-color:#13795f}.goal .li[aria-pressed=true] span:nth-child(2){color:#33415e}
+.goal .next{background:#ffffffb8;border-radius:14px;padding-inline:10px;margin-inline:-10px;width:calc(100% + 20px);border-color:transparent;font-weight:600}
+form.st{display:flex;gap:8px;margin-top:12px}
+input,select{width:100%;min-height:48px;border-radius:14px;border:1.5px solid #1c2b4a55;background:#fff;color:var(--ink);padding:0 14px;font-size:16px}
+.go{min-height:48px;padding:0 22px;border-radius:99px;background:var(--tea);color:#fff;font-weight:700;flex:none}
+.note{padding:4px 20px 12px;text-align:center;color:var(--on);font-size:15px}
+nav{position:fixed;inset:auto 0 0;z-index:5;padding:0 16px 12px;pointer-events:none}
+nav div{pointer-events:auto;max-width:528px;margin:auto;display:flex;background:var(--nav);border-radius:26px;padding:6px;box-shadow:0 8px 28px #1c2b4a40}
+nav a{flex:1;min-height:56px;border-radius:20px;display:grid;place-content:center;justify-items:center;color:var(--on);text-decoration:none;font-size:14px;font-weight:500}
+nav [aria-current]{background:var(--soft);font-weight:700}
+dialog{border:0;border-radius:26px;padding:22px;width:min(420px,calc(100vw - 32px));background:#fff;color:var(--ink);color-scheme:light}dialog::backdrop{background:#1c2b4a80}
+dialog label{display:block;margin-top:14px;font-weight:500}dialog .a{display:flex;gap:10px;margin-top:20px;align-items:center}
+#say2{position:fixed;inset:auto 16px 100px;z-index:9;max-width:420px;margin:auto;background:var(--tea);color:#fff;border-radius:18px;padding:14px 18px;font-weight:600;text-align:center;transition:.3s;opacity:0;transform:translateY(20px);pointer-events:none}#say2.on{opacity:1;transform:none}
+.sp{position:fixed;z-index:20;width:9px;height:9px;border-radius:50%;pointer-events:none}
+.per{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-bottom:8px}.per li{background:var(--soft);border-radius:13px;padding:7px 2px;text-align:center;line-height:1.35;font-size:14px}.per b{display:block;font-size:17px}.per .fr{background:none;border:2px dashed var(--line);padding-block:5px}.per .fr b{font-size:14px;font-weight:500;line-height:23px}.per .now{background:var(--sun);color:var(--ink)}.per .past{opacity:.62}
+.fs{border-top:1px solid var(--line);padding:12px 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}.fs:last-child{padding-bottom:0}.fs>div{flex:1 1 190px}.fs p{line-height:1.45}
+.pill{min-height:44px;padding:0 16px;border-radius:99px;background:var(--act);color:var(--actx);font-weight:600;flex:none}
+#quick form{display:flex;gap:8px;margin-top:10px}#quick .sub{margin-top:2px}
+.pv li{display:flex;gap:10px;align-items:center;margin-top:8px;padding:9px 12px;border-radius:14px;background:var(--c);color:var(--ink)}.pv li>div{line-height:1.4}.pv small{display:block;font-size:14px;color:#33415e}.pv svg{width:20px}
+.ex{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.ex button{min-height:44px;padding:4px 14px;border-radius:14px;background:var(--soft);font-size:15px;text-align:start}
+#say2 button{text-decoration:underline;min-height:32px;padding:0 10px;font-weight:700}#say2.on{pointer-events:auto}
+#wrap{max-height:86vh;overflow:auto}#wrap li{border-top:1px solid #1c2b4a22;padding:10px 0}#wrap ul{margin:12px 0}#wrap .ch{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}#wrap .ch button{min-height:44px;padding:0 14px;border-radius:99px;background:#1c2b4a14;font-size:15px}#wrap .ch [aria-pressed=true]{background:#1c2b4a;color:#fff}#wrap .big{font-size:52px;font-weight:700;line-height:1.1;color:var(--tea)}#wrap .pk{width:100%;text-align:start;display:flex;gap:12px;align-items:center;min-height:44px}#wrap .pk .ck{position:static;flex:none}#wrap form{display:flex;gap:8px}
+.fill{transition:transform 1.1s cubic-bezier(.3,1.4,.5,1)}
+.n2{background:var(--sun);color:var(--ink);border-radius:99px;padding:3px 12px;font-size:14px;font-weight:600;flex:none}.steam path{opacity:0}.full .steam path{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+.bob{animation:bob 4s ease-in-out infinite alternate}.sway{animation:sway 5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}.wave{animation:wv 3s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translate(-14px,3px)}}@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}@keyframes wv{to{transform:skewY(-4deg)}}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body data-s="am">
+<div class="app">
+<header class="scene"><svg id="art" viewBox="0 0 430 430" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+<div class="say"><p>الاثنين ٢٨ ديسمبر</p><h1 id="hello"></h1><p id="line"></p><span class="n" id="cnt" role="status"></span></div></header>
+<div class="pick" id="pick" role="group" aria-label="المشهد"></div>
+<section class="card" id="quick"><h2><label for="qi">ما الذي في بالك؟</label></h2><p class="sub">اكتبيها كما تقولينها، وافصلي بينها بفاصلة.</p><form id="qf"><input id="qi" maxlength="240" autocomplete="off" enterkeyhint="done" placeholder="اجتماع القسم باجر ١٠:١٥"><button class="go">إضافة</button></form><ul class="pv" id="pv" aria-live="polite"></ul><div class="ex" id="ex"></div></section>
+<main id="v"></main>
+<p class="note">نموذج تجريبي لمهامي، والمهام والمواعيد فيه أمثلة.<br><button class="lk" data-a="reset">إعادة المثال من البداية</button></p>
+</div>
+<nav aria-label="الأقسام"><div id="nav"></div></nav>
+<div id="say2" role="status"></div>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">إضافة مهمة</h2><form id="new"><label for="nt">ما المهمة؟</label><input id="nt" required maxlength="60" autocomplete="off"><label for="nk">النوع</label><select id="nk"></select><label for="nd">اليوم</label><select id="nd"></select><div class="a"><button class="go">إضافة</button><button type="button" class="lk" data-a="close">إلغاء</button></div></form></dialog>
+<dialog id="wrap" aria-label="ختام الأسبوع"></dialog>
+<script>
+{
+const $=s=>document.querySelector(s), ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const ic=d=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`, OK=ic('M5 13l4 4L19 7'), ck=`<span class="ck">${OK}</span>`;
+const DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'], NOW=1;
+/* جدول الحصص: ست حصص لكل يوم، والفارغ حصة فراغ. الحصة الحالية في المثال هي الرابعة */
+const SCHED=[['٤/١','','٤/٢','','٥/١',''],['٥/١','٤/١','','٤/٢','',''],['٤/٢','','٥/١','٤/١','',''],['','٤/٢','٤/١','','','٥/١'],['٤/١','','','','٤/٢','']], NP=3;
+const PN=['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة'], PT=['٠٧:٣٠','٠٨:١٥','٠٩:٢٠','١٠:٠٥','١١:١٠','١١:٥٥'], PE=['٠٨:١٥','٠٩:٠٠','١٠:٠٥','١٠:٥٠','١١:٥٥','١٢:٤٠'];
+const KIND={fix:['تصحيح','#ffb3a1','M4 20l4-1L20 7l-3-3L5 16zM14 7l3 3'],prep:['تحضير','#a9d8f5','M4 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-5a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h5z'],meet:['اجتماع','#cfc0fa','M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6M17 11a2.500 2.500 0 1 0 0-5M2 20c0-4 2-6 6-6s6 2 6 6M16 14c4 0 6 2 6 5'],mark:['رصد','#ffdc7d','M5 20V10M12 20V4M19 20v-7'],duty:['مناوبة','#a8e0c0','M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M12 7v5l3 2'],file:['ترتيب','#ffc6da','M3 6h6l2 3h10v11H3z'],etc:['مهمة','#d5dcec','M4 4h16v16H4zM8 12l3 3 5-6']};
+const PRAY=['الفجر','الظهر','العصر','المغرب','العشاء'];
+const fresh=()=>({tasks:[
+ {t:'مراقبة لجنة الاختبار',k:'duty',d:0,m:'٠٨:٠٠',x:1},{t:'تصحيح أوراق الاختبار',k:'fix',d:1,m:'الصف الرابع',x:1},{t:'تحضير درس الغد',k:'prep',d:1,m:'الصف الخامس'},{t:'تجهيز نقاط الاجتماع',k:'meet',d:1,m:'لاجتماع القسم'},{t:'ترتيب ملف أوراق العمل',k:'file',d:1,m:'مؤجلة من الخميس'},
+ {t:'اجتماع القسم',k:'meet',d:2,m:'١٠:١٥'},{t:'رصد الدرجات',k:'mark',d:3,m:'الصف الخامس'},{t:'تسليم كشوف الدرجات',k:'mark',d:4,m:''}],
+ pray:[1,1,0,0,0],rest:0,water:3,habits:[{t:'المشي ثلاثين دقيقة',w:[1,1,0,1,1,1],x:0},{t:'لا تصحيح في البيت',w:[0,1,1,1,0,1],x:0},{t:'قراءة عشر صفحات',w:[1,1,1,1,1,1],x:1}],
+ goals:[{t:'تقديم ورشة لزميلاتي',c:'#ffd0c2',s:[['اختيار الموضوع',1],['تجهيز العرض',1],['تحديد الموعد مع القسم',0],['تقديم الورشة',0]]},{t:'ختم القرآن الكريم',c:'#bfe8d0',s:[['الأجزاء ١ إلى ١٠',1],['الأجزاء ١١ إلى ٢٠',0],['الأجزاء ٢١ إلى ٣٠',0]]},{t:'نزهة عائلية كل فصل',c:'#ffe39a',s:[['نزهة الخريف',1],['نزهة الشتاء',0],['نزهة الربيع',0],['نزهة الصيف',0]]}],scene:'auto'});
+const KEY='mahamii-proto-1';let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch{}S=S||fresh();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+let flt='all', shown='', timer=0, undo=null, off={}, W=null;
+const here=()=>S.tasks.filter(x=>!x.w), next=()=>S.tasks.filter(x=>x.w);
+/* قراءة الكلام: كل جزء بين فاصلتين مهمة، ومنه اليوم والوقت والصف والنوع */
+const L='(?<![ء-ي])',R='(?![ء-ي])', rx=p=>new RegExp(L+'(?:'+p+')'+R);
+const DR=[['[أا]حد',0],['[إا]ثنين',1],['ثلاثاء?',2],['[أا]ربعاء?',3],['خميس',4],['جمع[ةه]',5],['سبت',6]].map(([p,d])=>[rx('(?:يوم )?(?:ال|لل|بال)'+p+'|يوم '+p),d]);
+const KR=[['fix','تصحيح|[أا]?صحح'],['mark','رصد|[أا]رصد|كشوف|(?:ال)?درجات'],['duty','(?:ال)?مناوب[ةه]|مراقب[ةه]|(?:ال)?[إا]ذاع[ةه]'],['meet','(?:ال)?اجتماع|لقاء|زيار[ةه]|موعد'],['prep','تحضير|[أا]?حضر|تجهيز|[أا]?جهز|وسيل[ةه]|شرح'],['file','ترتيب|[أا]?رتب|طباع[ةه]|[أا]?طبع|ملف']].map(([k,p])=>[k,rx(p)]);
+const GR=/(?<![ء-ي])(?:(?:ال)?صف )?(?:لل|ال)?(رابع|خامس|سادس|سابع|ثامن|تاسع|عاشر)(?![ء-ي])/;
+function read(txt){return txt.replace(/[\u064B-\u0652]/g,'').split(/[،,؛;\n]+/).map(raw=>{
+ let t=' '+raw.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))+' ',d=NOW,w=0,time='',g='',m;
+ const cut=re=>{const q=t.match(re);if(q)t=t.replace(re,' ');return q};
+ const nw=cut(rx('(?:ال)?[أا]سبوع (?:ال)?(?:قادم|جاي|ياي|مقبل)'));
+ if(cut(rx('عقب باجر|بعد (?:باجر|بكر[ةه]|غدا?)')))d=NOW+2;else if(cut(rx('باجر|باچر|بكر[ةه]|غدا')))d=NOW+1;else if(cut(rx('اليوم')))d=NOW;
+ else{let hit=0;for(const[re,n]of DR)if(!hit&&cut(re)){hit=1;d=n;if(n<NOW)w=1}if(nw&&!hit)d=0}
+ if(nw)w=1;
+ const PM='العصر|عصرا|المغرب|مساء|المسا|بالليل|الليل|ليلا',AM='الصبح|صباحا|الظهر|ظهرا';
+ if(m=cut(new RegExp('(?:'+L+'(?:الساع[ةه]|ساع[ةه]) )?(?<![\\d/])(\\d{1,2}):(\\d{2})(?!\\d)(?: ?('+PM+'|'+AM+')'+R+')?'))||cut(new RegExp(L+'(?:الساع[ةه]|ساع[ةه]) (\\d{1,2})()(?![\\d/])(?: ?('+PM+'|'+AM+')'+R+')?'))||cut(new RegExp('(?<![\\d/])(\\d{1,2})() ?('+PM+'|'+AM+')'+R))){let h=+m[1];if(m[3]&&new RegExp(PM).test(m[3])&&h<12)h+=12;if(h<24&&+(m[2]||0)<60)time=ar(String(h).padStart(2,'0')+':'+(m[2]||'00'))}
+ if(m=cut(/(?<!\d)(\d{1,2}\/\d{1,2})(?!\d)/))g=ar(m[1]);else if(m=cut(GR))g='الصف ال'+m[1];
+ t=t.replace(/\s+/g,' ').trim().replace(/(?: (?:في|يوم|الساعة|على))+$/,'');
+ if(!t&&!g&&!time)return null;
+ const k=(KR.find(([,re])=>re.test(t))||['etc'])[0];
+ return{t:ar(t||KIND[k][0]).slice(0,60),k,d,w,m:[g,time].filter(Boolean).join(' · '),x:0}}).filter(Boolean)}
+const when=x=>(x.w?DAYS[x.d]+' القادم':x.d===NOW?'اليوم':DAYS[x.d])+(x.m?' · '+x.m:'');
+const EX=['اجتماع القسم الثلاثاء ١٠:١٥، تصحيح رابع باجر','مناوبة الخميس الساعة ٧','رصد درجات ٥/١ الأسبوع القادم'];
+function peek(){const l=read($('#qi').value);$('#pv').innerHTML=l.map(x=>`<li style="--c:${KIND[x.k][1]}">${ic(KIND[x.k][2])}<div><b>${esc(x.t)}</b><small>${esc(when(x))}</small></div></li>`).join('');$('#ex').hidden=l.length>0}
+const SC={am:['الصباح','صباح الخير','M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.400 1.400M17.600 17.600L19 19M5 19l1.400-1.400M17.600 6.400L19 5'],pm:['العصر','مساء الخير','M3 18h18M7 18a5 5 0 0 1 10 0M12 5v4M4 10l2 2M20 10l-2 2'],ni:['الليل','ليلة هادئة','M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z']};
+const auto=()=>{const h=new Date().getHours();return h>=4&&h<14?'am':h>=14&&h<18?'pm':'ni'}, cur=()=>S.scene==='auto'?auto():S.scene;
+
+/* المشاهد */
+const grad=(id,a,b,c)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${a}"/><stop offset=".6" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>`;
+const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const palm=(x,y,s,a,b)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-4 0Q2-50-3-100h7Q9-50 5 0z" fill="#9a6b45"/><g fill="${a}"><path d="M0-100q-30-26-56 6 30-14 56-6z"/><path d="M0-100q-34-6-44 32 16-26 44-32z"/><path d="M0-100q-12-34-40-30 26 8 40 30z"/></g><g fill="${b}"><path d="M0-100q30-26 56 6-30-14-56-6z"/><path d="M0-100q34-6 44 32-16-26-44-32z"/><path d="M0-100q12-34 40-30-26 8-40 30z"/></g></g>`;
+const table=(a,b,c)=>`<path d="M0 366q215-14 430 0v64H0z" fill="${a}"/><path d="M0 366q215-14 430 0v9q-215-14-430 0z" fill="${b}"/><ellipse cx="322" cy="386" rx="66" ry="9" fill="${c}"/>`;
+const ART={
+am:()=>`<defs>${grad('sk','#a5dcf4','#d9f1f7','#fff0c9')}${grad('wl','#fbe6bd','#f6d9a4','#eec88a')}</defs><rect width="430" height="430" fill="url(#sk)"/>
+ <circle cx="58" cy="92" r="52" fill="#fff3bd" opacity=".6"/><circle cx="58" cy="92" r="32" fill="#ffd257"/>
+ <g fill="#fff" class="bob"><path d="M120 196q2-18 22-16 10-18 28-4 20-2 20 20z" opacity=".9"/><path d="M330 214q2-14 18-12 8-14 22-3 16-1 16 15z" opacity=".8"/></g>
+ <path d="M0 300q60-26 130-14t150-10 150 12v80H0z" fill="#e9d7a0"/>
+ <path d="M24 222h226v116H24z" fill="url(#wl)"/><path d="M206 222h44v116h-44z" fill="#d9a968" opacity=".45"/><path d="M18 212h238v14H18z" fill="#c9824c"/><path d="M106 192h64v146h-64z" fill="#fff1d2"/><path d="M100 184h76v12h-76z" fill="#b9361b"/>
+ <circle cx="138" cy="216" r="12" fill="#fff" stroke="#1c2b4a" stroke-width="2.500"/><path d="M138 209v7l5 3" stroke="#1c2b4a" stroke-width="2.500" fill="none" stroke-linecap="round"/>
+ <path d="M120 338v-50a18 18 0 0 1 36 0v50z" fill="#3b7f9e"/><path d="M138 270v68" stroke="#fff1d2" stroke-width="3"/>
+ ${[36,70,182,216].map(x=>[238,284].map(y=>`<path d="M${x} ${y+30}v-22a11 11 0 0 1 22 0v22z" fill="#6fb9d6"/><path d="M${x} ${y+30}v-22a11 11 0 0 1 11-11z" fill="#c4e8f4"/>`).join('')).join('')}
+ <path d="M0 336h430v40H0z" fill="#f0d59b"/><path d="M0 350q200-10 430 4" stroke="#fff" stroke-width="4" fill="none" stroke-dasharray="26 14"/>
+ <g transform="translate(0 16)"><path d="M228 198V146" stroke="#6b7890" stroke-width="4" stroke-linecap="round"/><circle cx="228" cy="145" r="4" fill="#ffc93c"/><g class="wave" style="transform-origin:228px 162px"><path d="M230 149h48v10h-48z" fill="#16834a"/><path d="M230 159h48v10h-48z" fill="#fff"/><path d="M230 169h48v10h-48z" fill="#cf2331"/><path d="M230 149l14 10v10l-14 10z" fill="#1b1b1b"/></g></g>
+ ${palm(14,350,.9,'#3d8f55','#57a868')}${table('#d98b52','#eeb07a','#a95f30')}`,
+pm:()=>`<defs>${grad('sk','#ffc79a','#ff9f8a','#f77f86')}${grad('se','#f5908a','#b86a94','#7d5590')}</defs><rect width="430" height="430" fill="url(#sk)"/>
+ <circle cx="232" cy="272" r="72" fill="#ffe3a3" opacity=".45"/><circle cx="232" cy="272" r="44" fill="#fff0b8"/>
+ <path d="M150 196q40-12 90 0t96-4q-30 16-90 12t-96-8z" fill="#ffd9bd" opacity=".8"/>
+ <path d="M0 288l24-6v-22h20v22l130 2v-16h16v16h130v-24h22v24l88 6v14H0z" fill="#c9688c" opacity=".6"/>
+ <rect y="296" width="430" height="90" fill="url(#se)"/><g stroke="#ffe3a3" stroke-width="4" stroke-linecap="round" opacity=".75"><path d="M190 308h84M204 320h60M184 332h38M236 334h44M212 346h40"/></g>
+ <path d="M20 322q50-22 160-4 14 6 6 10H20z" fill="#6b3f6d"/>
+ <g><path d="M52 318l5-132 5 132z" fill="#fbe9dd"/>
+ <path d="M86 320l9-150 5-62 5 62 9 150z" fill="#fff4ea"/><path d="M100 108l5 62 9 150h-10z" fill="#d59aa6" opacity=".7"/>
+ <path d="M136 320l8-126 4-34 4 34 8 126z" fill="#fff4ea"/><path d="M148 160l4 34 8 126h-9z" fill="#d59aa6" opacity=".7"/>
+ ${[[100,232,25],[100,184,13],[148,250,21]].map(([x,y,r],n)=>`<clipPath id="b${n}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath><circle cx="${x}" cy="${y}" r="${r}" fill="#2f8fa3"/><g clip-path="url(#b${n})">${many(49,i=>`<circle cx="${x-27+i%7*9+(i/7&1)*4}" cy="${y-27+(i/7|0)*9}" r="2.600" fill="${i%3?'#8fdadb':'#ffe3a3'}"/>`)}<path d="M${x+r*.35} ${y-r}h${r}v${2*r}h${-r}q${r*.6}-${r} 0-${2*r}z" fill="#43203a" opacity=".28"/></g>`).join('')}</g>
+ <g class="bob"><path d="M214 336h66q-8 18-20 18h-32q-10-4-14-18z" fill="#6b2f3d"/><path d="M246 336v-66" stroke="#6b2f3d" stroke-width="3.500"/><path d="M250 268q34 24 30 62h-42q14-26 12-62z" fill="#fff4ea"/><path d="M250 268q34 24 30 62h-14q0-34-16-62z" fill="#f3c1b4"/></g>
+ <g stroke="#7a2747" stroke-width="2.500" fill="none" stroke-linecap="round"><path d="M196 218q6-7 10 0 5-7 10 0M226 204q5-6 9 0 4-6 9 0M182 238q4-5 7 0 4-5 7 0"/></g>${table('#8c3f56','#c26a72','#5f2540')}`,
+ni:()=>`<defs>${grad('sk','#23275f','#3b3f8c','#6a5aa8')}</defs><rect width="430" height="430" fill="url(#sk)"/>
+ ${many(34,i=>`<circle cx="${(i*83+17)%430}" cy="${(i*83+17)%430>130?160+(i*i*29)%70:10+(i*i*31)%210}" r="${1+i%3*.6}" fill="#fff" opacity="${.35+i%4*.15}"/>`)}
+ <circle cx="62" cy="84" r="46" fill="#fff" opacity=".08"/><circle cx="62" cy="84" r="28" fill="#fff0c4"/><circle cx="52" cy="76" r="5" fill="#ecd79a"/><circle cx="70" cy="94" r="7" fill="#ecd79a"/>
+ <path d="M0 270h30v-34h34v20h26v-58h12l6-22 6 22h12v70h28v-30h40v18h24v-50h34v36h30v-24h36v44h30v-30h36v18h46v116H0z" fill="#2d3075"/>
+ <path d="M0 296h48v-26h40v18h50v-36h44v30h56v-22h46v26h60v-30h40v24h46v90H0z" fill="#22255f"/>
+ ${many(46,i=>`<rect x="${12+(i*29)%400}" y="${274+(i*3)%5*12}" width="5" height="6" rx="1" fill="#ffd77a" opacity="${.45+i%3*.25}"/>`)}
+ <path d="M0 336h430v44H0z" fill="#171946"/>
+ <path d="M-4 190q110 60 220 12t220-8" stroke="#141640" stroke-width="2.500" fill="none"/>
+ ${[[36,206],[96,218],[156,216],[216,202],[276,188],[336,182],[396,186]].map(([x,y],i)=>i%2?`<g class="sway"><path d="M${x} ${y-2}v12" stroke="#141640" stroke-width="2.500"/><circle cx="${x}" cy="${y+28}" r="30" fill="#ffc93c" opacity=".14"/><path d="M${x-7} ${y+10}h14l6 10v18l-6 8h-14l-6-8v-18z" fill="#ffb648"/><path d="M${x-3} ${y+12}h6v32h-6z" fill="#ffe9a8"/><path d="M${x-8} ${y+8}h16v4h-16zM${x-8} ${y+44}h16v4h-16z" fill="#7a3b2a"/></g>`:`<circle cx="${x}" cy="${y+4}" r="10" fill="#ffe9a8" opacity=".2"/><circle cx="${x}" cy="${y+4}" r="4.500" fill="#ffe9a8"/>`).join('')}
+ <path d="M0 330q4-12 18-12h196q14 0 16 12v44H0z" fill="#a62f2f"/><path d="M0 340h230v12H0z" fill="#1b1b2e"/>${many(12,i=>`<path d="M${i*20} 346l10-6 10 6-10 6z" fill="${i%2?'#fff':'#ffc93c'}"/>`)}
+ <path d="M22 326q0-34 12-36h40q12 2 12 36zM126 326q0-34 12-36h40q12 2 12 36z" fill="#c9443b"/><path d="M24 308h60M128 308h60" stroke="#ffe9a8" stroke-width="4" stroke-dasharray="7 5"/>${table('#5a3350','#8a4f68','#371c38')}`};
+const tot=()=>S.closed||{n:here().filter(x=>x.x).length,of:here().length}, pct=()=>{const c=tot();return c.of?c.n/c.of:0};
+const face=p=>`<circle cx="66" cy="92" r="4.500" fill="#1c2b4a"/><circle cx="94" cy="92" r="4.500" fill="#1c2b4a"/><path d="${p>=1?'M62 104q18 20 36 0z':p>=.5?'M64 104q16 14 32 0':'M68 108q12 6 24 0'}" fill="${p>=1?'#1c2b4a':'none'}" stroke="#1c2b4a" stroke-width="3.500" stroke-linecap="round"/><circle cx="57" cy="102" r="5" fill="#f28fb0"/><circle cx="103" cy="102" r="5" fill="#f28fb0"/>`;
+const GL='M46 34h68c2 22-14 34-14 52s18 28 14 50c-2 12-14 18-34 18s-32-6-34-18c-4-22 14-32 14-50S44 56 46 34z';
+const cup=()=>`<svg id="cup" x="248" y="212" width="148" height="185" viewBox="0 0 160 200"><defs><clipPath id="gl"><path d="${GL}"/></clipPath></defs><g class="steam" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M66 24q-8-8 0-16M82 22q-8-9 0-18M98 24q-8-8 0-16"/></g>
+ <ellipse cx="80" cy="172" rx="66" ry="13" fill="#fff"/><ellipse cx="80" cy="168" rx="66" ry="12" fill="#ffc93c"/><ellipse cx="80" cy="167" rx="42" ry="6" fill="#e5a916"/><g clip-path="url(#gl)"><rect width="160" height="160" fill="#fff" opacity=".78"/><g class="fill" id="fill"><rect width="160" height="130" fill="#b9361b"/><rect width="160" height="7" fill="#e2683a"/></g><path d="M100 30h16v130H96c14-30-10-50 2-74z" fill="#1c2b4a" opacity=".1"/><path d="M54 40q2 18 8 28" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/></g><path d="M46 34h68" stroke="#ffc93c" stroke-width="5" stroke-linecap="round"/><g id="face"></g></svg>`;
+const LINES=['الاستكانة تنتظر أول إنجاز.','بداية جميلة. كل إنجاز يملأ الاستكانة أكثر.','تجاوزتِ النصف، والشاي يقترب من الحافة.','امتلأت! استحققتِ استراحة شاي.'];
+function head(){
+ const s=cur(),p=pct(),c=tot();
+ if(shown!==s){shown=s;document.body.dataset.s=s;$('#art').innerHTML=ART[s]()+cup()}
+ $('#fill').style.transform=`translateY(${150-104*p}px)`;$('#face').innerHTML=face(p);$('#cup').classList.toggle('full',p>=1);
+ $('#hello').textContent=SC[s][1];$('#line').textContent=LINES[p>=1?3:p>=.5?2:p?1:0];$('#cnt').textContent=`أنجزتِ ${ar(c.n)} من ${ar(c.of)} هذا الأسبوع`;
+ $('#pick').innerHTML=`<button data-a="scene" data-k="auto" id="s-auto" aria-pressed="${S.scene==='auto'}">تلقائي</button>`+Object.entries(SC).map(([k,v])=>`<button data-a="scene" data-k="${k}" id="s-${k}" aria-pressed="${S.scene===k}">${ic(v[2])}${v[0]}</button>`).join('');
+}
+const dots=w=>`<span class="dots">${w.map(f=>`<i class="${f?'f':''}"></i>`).join('')}</span>`;
+/* حصص الفراغ الباقية اليوم، ولكل حصة اقتراح من المهام غير المنجزة */
+function freeHtml(){
+ const fr=SCHED[NOW].map((c,i)=>i).filter(i=>!SCHED[NOW][i]&&i>NP),used=[];
+ const pool=S.tasks.map((x,i)=>({...x,i})).filter(x=>!x.w&&!x.x&&x.p==null&&!['meet','duty'].includes(x.k)||(!x.w&&!x.x&&x.p==null&&x.k==='meet'&&x.t.startsWith('تجهيز'))).sort((a,b)=>(a.d!==NOW)-(b.d!==NOW)||a.d-b.d);
+ return `<section class="card" id="free"><h2>وقتك الفاضي اليوم</h2><p class="sub">أنجزي شيئاً في المدرسة، وارتاحي في البيت.</p><div style="margin-top:12px">${fr.map(i=>{
+  const k=S.tasks.findIndex(x=>!x.w&&x.p===i),x=S.tasks[k],rest=pool.filter(q=>!used.includes(q.i));let q=null;if(!x&&rest.length){q=rest[(off[i]||0)%rest.length];used.push(q.i)}
+  return `<div class="fs"><div><span class="sub">الحصة ${PN[i]}، من ${PT[i]} إلى ${PE[i]}</span><p>${x?`<b>${esc(x.t)}</b>${x.x?'، تمت':''}`:q?`ما رأيك بـ<b>${esc(q.t)}</b>؟`:'لا مهام باقية. استراحة مستحقة.'}</p></div>${x?`<button class="lk" id="fx${i}" data-a="unslot" data-k="${k}">إزالة</button>`:q?`<button class="pill" id="fy${i}" data-a="slot" data-k="${q.i}" data-i="${i}">نعم، هنا</button>${rest.length>1?`<button class="lk" id="fz${i}" data-a="other" data-k="${i}">غيرها</button>`:''}`:''}</div>`}).join('')}</div></section>\n `}
+const V={
+today(){
+ const l=S.tasks.map((x,i)=>({...x,i})).filter(x=>!x.w&&x.d===NOW),dn=l.filter(x=>x.x).length,f=l.filter(x=>flt==='all'||(flt==='done')===!!x.x);
+ return `<section class="card"><div class="hd"><h2>يومي</h2><span>تم ${ar(dn)} من ${ar(l.length)}</span></div>
+ <ul class="per" aria-label="حصص اليوم">${SCHED[NOW].map((c,i)=>`<li class="${i===NP?'now':i<NP?'past':''} ${c?'':'fr'}">${ar(i+1)}<b>${c?`<bdi>${c}</bdi>`:'فراغ'}</b></li>`).join('')}</ul><p class="sub" style="margin-bottom:14px">الآن الحصة ${PN[NP]} مع <bdi>${SCHED[NOW][NP]}</bdi>، وتنتهي ${PE[NP]}.</p>
+ <div class="seg" role="group" aria-label="عرض المهام">${[['all','الكل'],['todo','الباقي'],['done','تم']].map(([k,n])=>`<button id="f-${k}" data-a="flt" data-k="${k}" aria-pressed="${flt===k}">${n}</button>`).join('')}</div>
+ <div class="grid">${f.map(x=>`<button class="t" id="t${x.i}" style="--c:${KIND[x.k][1]}" data-a="task" data-k="${x.i}" aria-pressed="${!!x.x}"><span class="ic">${ic(KIND[x.k][2])}</span><b>${esc(x.t)}</b><small>${x.p!=null?'في الحصة '+PN[x.p]:esc(x.m||KIND[x.k][0])}</small>${ck}</button>`).join('')}${f.length||flt==='all'?'':`<p class="none">${flt==='done'?'لم تُنجز مهمة بعد.':'أنهيتِ مهام اليوم، يعطيك العافية.'}</p>`}${flt==='done'?'':`<button class="add" id="add" data-a="add">${ic('M12 5v14M5 12h14')}إضافة مهمة</button>`}</div></section>
+ ${freeHtml()}<section class="card"><h2>عنايتي</h2>${S.rest?'<p class="sub">متابعة الصلاة متوقفة اليوم، ولا يُحسب عليك شيء.</p>':`<div class="pr">${PRAY.map((n,i)=>`<button id="p${i}" data-a="pray" data-k="${i}" aria-pressed="${!!S.pray[i]}">${ck}${n}</button>`).join('')}</div>`}<button class="lk" id="rest" data-a="rest">${S.rest?'استئناف متابعة الصلاة':'إيقاف متابعة الصلاة اليوم'}</button>
+ <div class="row"><div><h3>الماء: ${ar(S.water)} من ٨ أكواب</h3><span class="gl">${many(8,i=>`<i class="${i<S.water?'f':''}"></i>`)}</span></div><button class="rd" id="w-" data-a="water" data-k="-1" aria-label="إنقاص كوب" ${S.water?'':'disabled'}>${ic('M5 12h14')}</button><button class="rd" id="w+" data-a="water" data-k="1" aria-label="إضافة كوب" ${S.water<8?'':'disabled'}>${ic('M12 5v14M5 12h14')}</button></div>
+ ${S.habits.map((h,i)=>`<button class="row hb" id="h${i}" data-a="habit" data-k="${i}" aria-pressed="${!!h.x}"><div><h3>${h.t}</h3>${dots([...h.w,h.x])}</div>${ck}</button>`).join('')}</section>
+ <section class="card soon"><b>٢٧</b><div><h3>يوماً على إجازة منتصف العام</h3><p>وقبلها لقاء أولياء الأمور، الثلاثاء ٥ يناير</p></div></section>`},
+week(){
+ const row=x=>`<button class="li" id="t${x.i}" data-a="task" data-k="${x.i}" aria-pressed="${!!x.x}" style="--c:${KIND[x.k][1]}">${ck}<span>${esc(x.t)}${x.m?` <small class="sub">${esc(x.m)}</small>`:''}</span><i></i></button>`, all=S.tasks.map((x,i)=>({...x,i})), nx=all.filter(x=>x.w).sort((a,b)=>(b.top||0)-(a.top||0)||a.d-b.d);
+ return `<section class="card">${S.closed?`<h2>أغلقتِ الأسبوع</h2><p class="sub">أنجزتِ ${ar(S.closed.n)} من ${ar(S.closed.of)}. إجازة سعيدة.</p><button class="lk" id="reopen" data-a="reopen">إعادة فتح الأسبوع</button>`:`<h2>ختام الأسبوع</h2><p class="sub">دقيقتان: ما أنجزتِه، وما يُؤجَّل، وأهم ثلاثة أشياء للأسبوع القادم. سيظهر لك كل خميس.</p><button class="pill" style="margin-top:12px" id="wr" data-a="wrap">جرّبيه الآن</button>`}</section>`
+ +(S.closed?'':DAYS.map((d,n)=>{const l=all.filter(x=>!x.w&&x.d===n);if(n>4&&!l.length)return'';const f=SCHED[n]?SCHED[n].filter(c=>!c).length:0;return `<section class="card wd ${n===NOW?'today':''}"><div class="hd"><h2>${d}${n===NOW?'، اليوم':''}</h2><span>${f?ar(f)+' حصص فراغ':'إجازة'}</span></div>${l.map(row).join('')||'<p class="sub">يوم خفيف، لا مهام فيه.</p>'}</section>`}).join(''))
+ +(nx.length?`<section class="card wd"><div class="hd"><h2>الأسبوع القادم</h2></div>${nx.map(x=>`<div class="row"><div><b>${esc(x.t)}</b><br><small class="sub">${DAYS[x.d]}${x.m?' · '+esc(x.m):''}</small></div>${x.top?'<span class="n2">من الأهم</span>':''}</div>`).join('')}</section>`:'')},
+goals:()=>S.goals.map((g,k)=>{const n=g.s.length,dn=g.s.filter(x=>x[1]).length,nx=g.s.findIndex(x=>!x[1]),X=i=>370-i*(320/n),Y=i=>i===0?62:i%2?34:58,pt=i=>`${X(i)} ${Y(i)}`;
+ return `<section class="card goal" style="--c:${g.c}"><div class="hd"><h2>${g.t}</h2><span>${ar(Math.round(dn/n*100))}٪</span></div>
+ <svg class="way" viewBox="0 0 400 84" aria-hidden="true"><path d="M${many(n+1,i=>(i?'L':'')+pt(i)+' ')}" stroke="#1c2b4a55" stroke-width="4" stroke-dasharray="1 10" stroke-linecap="round" fill="none"/>${dn?`<path d="M${many(dn+1,i=>(i?'L':'')+pt(i)+' ')}" stroke="#b9361b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`:''}${many(n+1,i=>`<circle cx="${X(i)}" cy="${Y(i)}" r="9" fill="${i<=dn?'#b9361b':'#fff'}" stroke="${i<=dn?'#b9361b':'#1c2b4a88'}" stroke-width="3"/>`)}<path d="M${X(n)} ${Y(n)-8}v-24" stroke="#1c2b4a" stroke-width="3.500" stroke-linecap="round"/><path d="M${X(n)} ${Y(n)-32}l-24 8 24 8z" fill="${dn===n?'#13795f':'#b9361b'}"/></svg>
+ ${g.s.map((x,i)=>`<button class="li ${i===nx?'next':''}" id="g${k}-${i}" data-a="goal" data-k="${k}" data-i="${i}" aria-pressed="${!!x[1]}">${ck}<span>${esc(x[0])}</span></button>`).join('')}
+ ${n<8?`<form class="st" data-g="${k}"><input id="gi${k}" aria-label="الخطوة التالية" placeholder="أضيفي خطوة" maxlength="50" autocomplete="off"><button class="go">إضافة</button></form>`:''}</section>`}).join('')};
+const TABS=[['today','يومي','M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8M12 2v2M12 20v2M2 12h2M20 12h2'],['week','أسبوعي','M4 5h16v16H4zM4 10h16M8 2v5M16 2v5'],['goals','أهدافي','M3 20l6-11 4 6 3-4 5 9zM9 9V3l5 2-5 2']];
+const tab=()=>V[location.hash.slice(1)]?location.hash.slice(1):'today';
+/* ختام الأسبوع: ثلاث خطوات، ولا يتغير شيء قبل زر الإغلاق */
+function wrapUp(){
+ const l=S.tasks.map((x,i)=>({...x,i})),left=l.filter(x=>!x.w&&!x.x),dn=here().filter(x=>x.x),H=['ما أنجزتِه','ما بقي','الأهم للأسبوع القادم'];
+ const done=here().filter((x)=>x.x).length+left.filter(x=>W.c[x.i]==='done').length;
+ const cand=[...l.filter(x=>x.w||(!x.x&&W.c[x.i]==='next')).map(x=>['e'+x.i,x.t]),...W.add.map((t,i)=>['n'+i,t])];W.top=W.top.filter(k=>cand.some(c=>c[0]===k));
+ $('#wrap').innerHTML=`<p style="color:var(--mut)">ختام الأسبوع، ${ar(W.s+1)} من ٣</p><h2>${H[W.s]}</h2>`+[
+ ()=>`<p class="big">${ar(dn.length)}</p><p>${dn.length?'أشياء أنجزتِها هذا الأسبوع. يعطيك العافية.':'أسبوع صعب، ويمرّ. لنرتب القادم.'}</p><ul>${dn.map(x=>`<li>${esc(x.t)}</li>`).join('')}</ul>`,
+ ()=>left.length?`<p>ماذا نفعل بكل واحدة؟</p><ul>${left.map(x=>`<li><b>${esc(x.t)}</b><div class="ch">${[['next','للأسبوع القادم'],['done','أنجزتها'],['drop','لم تعد لازمة']].map(([k,n])=>`<button id="c${x.i}${k}" data-w="c" data-k="${x.i}" data-v="${k}" aria-pressed="${W.c[x.i]===k}">${n}</button>`).join('')}</div></li>`).join('')}</ul>`:'<p style="margin:12px 0">لم يبقَ شيء. أسبوع مكتمل.</p>',
+ ()=>`<p>اختاري ثلاثة على الأكثر، أو أضيفي جديداً.</p><ul>${cand.map(([k,t])=>`<li><button class="pk" id="k${k}" data-w="t" data-k="${k}" aria-pressed="${W.top.includes(k)}">${ck}<span>${esc(t)}</span></button></li>`).join('')}</ul><form id="wf"><input id="wi" maxlength="60" autocomplete="off" aria-label="شيء مهم للأسبوع القادم" placeholder="شيء مهم آخر"><button class="go">إضافة</button></form>`][W.s]()
+ +`<div class="a"><button class="go" id="wn" data-w="n">${W.s<2?'التالي':'إغلاق الأسبوع'}</button><button class="lk" id="wb" data-w="b">${W.s?'رجوع':'ليس الآن'}</button></div>`}
+function closeWeek(){
+ const keep=JSON.stringify(S.tasks),of=here().length;S.tasks.forEach(x=>x.top=0);
+ S.tasks.forEach((x,i)=>{const c=W.c[i];if(x.w||x.x)return;if(c==='done')x.x=1;if(c==='next'){x.w=1;delete x.p}if(c==='drop')x.gone=1});
+ const n=S.tasks.filter(x=>!x.w&&x.x).length,drop=S.tasks.filter(x=>x.gone).length;
+ S.tasks.forEach((x,i)=>{if(W.top.includes('e'+i))x.top=1});W.add.forEach((t,i)=>S.tasks.push({t,k:'etc',d:0,m:'',x:0,w:1,top:W.top.includes('n'+i)?1:0}));
+ S.tasks=S.tasks.filter(x=>!x.gone);S.closed={n,of:of-drop,keep};$('#wrap').close();tell('أُغلق الأسبوع. إجازة سعيدة.');scrollTo(0,0);draw()}
+$('#wrap').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;const{w,k,v}=b.dataset;
+ if(w==='c')W.c[k]=v;if(w==='t'){if(W.top.includes(k))W.top=W.top.filter(q=>q!==k);else if(W.top.length<3)W.top.push(k);else tell('ثلاثة تكفي. أزيلي واحدة أولاً.')}
+ if(w==='b'){if(!W.s)return $('#wrap').close();W.s--}if(w==='n'){if(W.s===2)return closeWeek();W.s++}
+ const id=b.id;wrapUp();document.getElementById(id)?.focus()});
+function draw(){$('#quick').hidden=tab()==='goals';const f=document.activeElement?.id;head();$('#v').innerHTML=V[tab()]();$('#nav').innerHTML=TABS.map(([k,n,d])=>`<a href="#${k}" id="n-${k}" ${k===tab()?'aria-current="page"':''}>${ic(d)}${n}</a>`).join('');if(f)document.getElementById(f)?.focus({preventScroll:true});save()}
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+function burst(x,y,n=10){if(calm.matches)return;for(let i=0;i<n;i++){const e=document.createElement('i');e.className='sp';e.style.cssText=`left:${x}px;top:${y}px;background:${['#ffc93c','#b9361b','#fff','#58b4e4','#f28fb0'][i%5]}`;document.body.append(e);const a=i/n*6.28,r=40+Math.random()*(n>10?150:30);e.animate([{transform:'none',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r}px) scale(.3)`,opacity:0}],{duration:n>10?1300:650,easing:'ease-out'}).onfinish=()=>e.remove()}}
+function tell(t,u){undo=u||null;$('#say2').innerHTML=esc(t)+(u?'<button data-a="undo">تراجع</button>':'');$('#say2').classList.add('on');clearTimeout(timer);timer=setTimeout(()=>$('#say2').classList.remove('on'),u?6000:3200)}
+const ACT={
+ scene(b){S.scene=b.dataset.k},flt(b){flt=b.dataset.k},
+ task(b){const x=S.tasks[b.dataset.k],was=pct();x.x=x.x?0:1;if(pct()>=1&&was<1){tell('امتلأت الاستكانة! أسبوع مكتمل.');scrollTo({top:0,behavior:calm.matches?'auto':'smooth'});setTimeout(()=>burst(innerWidth/2,250,36),500)}return x.x},
+ pray(b){return S.pray[b.dataset.k]=S.pray[b.dataset.k]?0:1},rest(){S.rest=S.rest?0:1},
+ water(b){const o=S.water;S.water=Math.max(0,Math.min(8,o+ +b.dataset.k));return S.water===8&&o<8},
+ habit(b){const h=S.habits[b.dataset.k];return h.x=h.x?0:1},
+ goal(b){const g=S.goals[b.dataset.k],s=g.s[b.dataset.i];s[1]=s[1]?0:1;if(g.s.every(x=>x[1]))tell('وصلتِ إلى العلم: '+g.t);return s[1]},
+ slot(b){S.tasks[b.dataset.k].p=+b.dataset.i;return 1},unslot(b){delete S.tasks[b.dataset.k].p},other(b){off[b.dataset.k]=(off[b.dataset.k]||0)+1},
+ undo(){undo?.();undo=null;$('#say2').classList.remove('on')},ex(b){$('#qi').value=EX[b.dataset.k];peek();$('#qi').focus()},
+ wrap(){W={s:0,c:{},top:[],add:[]};S.tasks.forEach((x,i)=>{if(!x.w&&!x.x)W.c[i]='next'});wrapUp();$('#wrap').showModal()},reopen(){S.tasks=JSON.parse(S.closed.keep);delete S.closed},
+ add(){$('#dlg').showModal()},close(){$('#dlg').close()},reset(){S=fresh();flt='all';shown='';tell('عاد المثال كما كان.')}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const q=b.querySelector('.ck')||b,r=q.getBoundingClientRect();if(ACT[b.dataset.a](b))burst(r.x+r.width/2,r.y+r.height/2);draw()});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(f.id==='wf'){const t=$('#wi').value.trim();if(!t)return;W.add.push(t);if(W.top.length<3)W.top.push('n'+(W.add.length-1));wrapUp();return $('#wi').focus()}
+ if(f.id==='qf'){const l=read($('#qi').value);if(!l.length)return $('#qi').focus();if(S.closed)l.forEach(x=>x.w=1);S.tasks.push(...l);$('#qi').value='';peek();flt='all';tell(l.length===1?'أضيفت: '+l[0].t+'، '+when(l[0]):l.length===2?'أضيفت مهمتان.':`أضيفت ${ar(l.length)} ${l.length>10?'مهمة':'مهام'}.`,()=>{S.tasks=S.tasks.filter(x=>!l.includes(x))})}else if(f.id==='new'){const t=$('#nt').value.trim();if(!t)return;S.tasks.push({t,k:$('#nk').value,d:+$('#nd').value,m:'',x:0,w:+$('#nd').value<NOW||S.closed?1:0});f.reset();$('#nd').value=NOW;$('#dlg').close();flt='all';tell('أضيفت المهمة.')}else{const i=f.querySelector('input'),t=i.value.trim();if(!t)return;S.goals[f.dataset.g].s.push([t,0])}draw()});
+$('#nk').innerHTML=Object.entries(KIND).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');$('#nd').innerHTML=DAYS.map((d,i)=>`<option value="${i}" ${i===NOW?'selected':''}>${d}</option>`).join('');
+$('#ex').innerHTML=EX.map((t,i)=>`<button data-a="ex" data-k="${i}">${t}</button>`).join('');$('#qi').addEventListener('input',peek);
+addEventListener('hashchange',()=>{draw();scrollTo(0,0)});setInterval(()=>{if(cur()!==shown)head()},60000);
+draw();
+}
+</script>
+</body>
+</html>
